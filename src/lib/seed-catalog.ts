@@ -1,3 +1,21 @@
+
+import garmentChoreJacket from '../assets/images/garment_chore_jacket_1796246539795.jpg';
+import garmentMerinoKnit from '../assets/images/garment_merino_knit_1796246539644.jpg';
+import garmentPleatedTrouser from '../assets/images/garment_pleated_trouser_1796246539690.jpg';
+import garmentPoplinOvershirt from '../assets/images/garment_poplin_overshirt_1796246539947.jpg';
+import garmentShellParka from '../assets/images/garment_shell_parka_1796246538958.jpg';
+import garmentWoolOvercoat from '../assets/images/garment_wool_overcoat_1796246539509.jpg';
+import realBoxyHoodie from '../assets/images/real_boxy_hoodie_1796247898902.jpg';
+import realCottonTshirt from '../assets/images/real_cotton_tshirt_1796247898546.jpg';
+import realFatiguePants from '../assets/images/real_fatigue_pants_1796247897946.jpg';
+import realSelvedgeJeans from '../assets/images/real_selvedge_jeans_1796247900434.jpg';
+import realSneakerAdidas from '../assets/images/real_sneaker_adidas_1796250035856.jpg';
+import realSneakerJordan from '../assets/images/real_sneaker_jordan_1796250035286.jpg';
+import realSneakerLeather from '../assets/images/real_sneaker_leather_1796247899784.jpg';
+import realSneakerNike from '../assets/images/real_sneaker_nike_1796250034761.jpg';
+import realSneakerRunner from '../assets/images/real_sneaker_runner_1796247900631.jpg';
+import realSneakerTn from '../assets/images/real_sneaker_tn_1796250034170.jpg';
+
 export type GarmentCategory =
   | 'Hoodies'
   | 'T-Shirts'
@@ -70,21 +88,37 @@ export interface SeedSpec {
     | 'sneaker-tn'
     | 'sneaker-jordan'
     | 'sneaker-adidas';
-  /** Modulate/tint preset for primary photo */
   tone: string;
   colors: Array<{ name: string; hex: string; tone: string }>;
 }
 
+const SEED_IMAGES: Record<SeedSpec['sourceKey'], string> = {
+  hoodie: realBoxyHoodie,
+  tshirt: realCottonTshirt,
+  knit: garmentMerinoKnit,
+  overcoat: garmentWoolOvercoat,
+  parka: garmentShellParka,
+  chore: garmentChoreJacket,
+  overshirt: garmentPoplinOvershirt,
+  fatigue: realFatiguePants,
+  denim: realSelvedgeJeans,
+  pleated: garmentPleatedTrouser,
+  'sneaker-leather': realSneakerLeather,
+  'sneaker-runner': realSneakerRunner,
+  'sneaker-nike': realSneakerNike,
+  'sneaker-tn': realSneakerTn,
+  'sneaker-jordan': realSneakerJordan,
+  'sneaker-adidas': realSneakerAdidas,
+};
+
 export const SEED_SPECS: SeedSpec[] = [
-  // === TOPS & OUTERWEAR (HOODIES, T-SHIRTS, SWEATSHIRTS, JACKETS) — 24 ITEMS ===
   {
     slug: 'oatmeal-boxy-hoodie',
     name: 'Heavyweight Boxy Hoodie',
     category: 'Hoodies',
     priceCents: 18500,
     badge: 'Core',
-    description:
-      '480 GSM dry-hand loopback cotton hoodie with a structured self-lined hood, tonal drawcords with metal tips, and deep kangaroo pocket.',
+    description: '480 GSM dry-hand loopback cotton hoodie with a structured self-lined hood, tonal drawcords with metal tips, and deep kangaroo pocket.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     sourceKey: 'hoodie',
     tone: 'natural',
@@ -100,8 +134,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'T-Shirts',
     priceCents: 7800,
     badge: 'Core',
-    description:
-      'Enzyme-washed heavyweight organic cotton jersey tee with a dense 1-inch ribbed collar and boxy architectural shoulder line.',
+    description: 'Enzyme-washed heavyweight organic cotton jersey tee with a dense 1-inch ribbed collar and boxy architectural shoulder line.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     sourceKey: 'tshirt',
     tone: 'natural',
@@ -117,8 +150,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Jackets',
     priceCents: 46000,
     badge: 'Core',
-    description:
-      'Unlined 420 GSM Italian virgin wool overcoat cut with a clean concealed fly placket, dropped shoulder, and blind-stitched seams.',
+    description: 'Unlined 420 GSM Italian virgin wool overcoat cut with a clean concealed fly placket, dropped shoulder, and blind-stitched seams.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'overcoat',
     tone: 'natural',
@@ -134,8 +166,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sweatshirts',
     priceCents: 22000,
     badge: 'Core',
-    description:
-      '7-gauge extra-fine merino wool crewneck knitted with saddle shoulders, lofty full-cardigan rib structure, and tubular trims.',
+    description: '7-gauge extra-fine merino wool crewneck knitted with saddle shoulders, lofty full-cardigan rib structure, and tubular trims.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     sourceKey: 'knit',
     tone: 'natural',
@@ -151,8 +182,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Jackets',
     priceCents: 29500,
     badge: 'New',
-    description:
-      'Shuttle-loomed 380 GSM unbleached cotton bull denim chore coat featuring mitered patch pockets and matte corozo nut buttons.',
+    description: 'Shuttle-loomed 380 GSM unbleached cotton bull denim chore coat featuring mitered patch pockets and matte corozo nut buttons.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'chore',
     tone: 'natural',
@@ -168,8 +198,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Jackets',
     priceCents: 39000,
     badge: 'Limited',
-    description:
-      'Waterproof breathable 3-layer matte nylon shell parka engineered with micro-taped seams, storm flap, and articulated raglan sleeves.',
+    description: 'Waterproof breathable 3-layer matte nylon shell parka engineered with micro-taped seams, storm flap, and articulated raglan sleeves.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'parka',
     tone: 'natural',
@@ -185,8 +214,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'T-Shirts',
     priceCents: 16500,
     badge: 'New',
-    description:
-      'Crisp two-fold organic cotton poplin overshirt with concealed front placket, single-needle stitching, and straight layering hem.',
+    description: 'Crisp two-fold organic cotton poplin overshirt with concealed front placket, single-needle stitching, and straight layering hem.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     sourceKey: 'overshirt',
     tone: 'natural',
@@ -202,8 +230,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Hoodies',
     priceCents: 19000,
     badge: 'New',
-    description:
-      'Pigment-dyed 500 GSM French terry hoodie washed for subtle seam highs and lows with structured double-layer hood.',
+    description: 'Pigment-dyed 500 GSM French terry hoodie washed for subtle seam highs and lows with structured double-layer hood.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'hoodie',
     tone: 'charcoal',
@@ -219,8 +246,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Hoodies',
     priceCents: 19500,
     badge: null,
-    description:
-      'Relaxed drop-shoulder studio hoodie in muted botanical olive fleece with wide rib cuffs and antique silver eyelets.',
+    description: 'Relaxed drop-shoulder studio hoodie in muted botanical olive fleece with wide rib cuffs and antique silver eyelets.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     sourceKey: 'hoodie',
     tone: 'olive',
@@ -236,8 +262,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sweatshirts',
     priceCents: 21000,
     badge: 'New',
-    description:
-      'Dense 7-gauge merino wool sweater dyed in deep midnight navy with clean saddle shoulder seams and resilient rib cuffs.',
+    description: 'Dense 7-gauge merino wool sweater dyed in deep midnight navy with clean saddle shoulder seams and resilient rib cuffs.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'knit',
     tone: 'navy',
@@ -253,8 +278,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Hoodies',
     priceCents: 18800,
     badge: 'Limited',
-    description:
-      'Earth-toned brushed fleece pullover hoodie cut with boxy chest proportions and double-needle straddle-stitched seams.',
+    description: 'Earth-toned brushed fleece pullover hoodie cut with boxy chest proportions and double-needle straddle-stitched seams.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'hoodie',
     tone: 'rust',
@@ -270,8 +294,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'T-Shirts',
     priceCents: 8200,
     badge: null,
-    description:
-      'Substantial 280 GSM ring-spun cotton tee garment-dyed in indigo slate with reinforced taped collar and blind-stitched hem.',
+    description: 'Substantial 280 GSM ring-spun cotton tee garment-dyed in indigo slate with reinforced taped collar and blind-stitched hem.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     sourceKey: 'tshirt',
     tone: 'navy',
@@ -287,8 +310,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sweatshirts',
     priceCents: 21500,
     badge: 'Core',
-    description:
-      'Architectural ribbed sweater in charcoal wool yarn offering warm structured drape and breathable year-round regulation.',
+    description: 'Architectural ribbed sweater in charcoal wool yarn offering warm structured drape and breathable year-round regulation.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     sourceKey: 'knit',
     tone: 'charcoal',
@@ -304,8 +326,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Jackets',
     priceCents: 30500,
     badge: 'New',
-    description:
-      'Heavy brushed cotton duck work coat in warm tobacco brown with triple-stitched seams and reinforced pocket corners.',
+    description: 'Heavy brushed cotton duck work coat in warm tobacco brown with triple-stitched seams and reinforced pocket corners.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'chore',
     tone: 'tobacco',
@@ -321,8 +342,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'T-Shirts',
     priceCents: 7600,
     badge: null,
-    description:
-      'Dry-touch combed cotton t-shirt with relaxed sleeves, thick collar rib, and soft enzyme finish.',
+    description: 'Dry-touch combed cotton t-shirt with relaxed sleeves, thick collar rib, and soft enzyme finish.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     sourceKey: 'tshirt',
     tone: 'olive',
@@ -338,8 +358,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Jackets',
     priceCents: 47000,
     badge: 'Limited',
-    description:
-      'Full-length tailored melton wool coat in rich espresso brown with horn buttons and deep welt pockets.',
+    description: 'Full-length tailored melton wool coat in rich espresso brown with horn buttons and deep welt pockets.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'overcoat',
     tone: 'espresso',
@@ -355,8 +374,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Hoodies',
     priceCents: 18500,
     badge: null,
-    description:
-      'Deep navy loopback cotton hoodie finished with tonal drawcords, brushed interior, and structured collar opening.',
+    description: 'Deep navy loopback cotton hoodie finished with tonal drawcords, brushed interior, and structured collar opening.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'hoodie',
     tone: 'navy',
@@ -372,8 +390,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sweatshirts',
     priceCents: 20500,
     badge: null,
-    description:
-      'Midweight ribbed knit sweatshirt dyed in muted forest moss with seamless shoulder linking and double-rib hem.',
+    description: 'Midweight ribbed knit sweatshirt dyed in muted forest moss with seamless shoulder linking and double-rib hem.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'knit',
     tone: 'olive',
@@ -389,8 +406,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'T-Shirts',
     priceCents: 7800,
     badge: 'New',
-    description:
-      'Sun-washed 280 GSM cotton tee in warm terracotta clay with vintage ribbed neckline and boxy drape.',
+    description: 'Sun-washed 280 GSM cotton tee in warm terracotta clay with vintage ribbed neckline and boxy drape.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     sourceKey: 'tshirt',
     tone: 'rust',
@@ -406,8 +422,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Jackets',
     priceCents: 39500,
     badge: 'Core',
-    description:
-      'Stealth matte obsidian waterproof shell parka featuring concealed AquaGuard chest zip and adjustable storm cuffs.',
+    description: 'Stealth matte obsidian waterproof shell parka featuring concealed AquaGuard chest zip and adjustable storm cuffs.',
     sizes: ['S', 'M', 'L', 'XL'],
     sourceKey: 'parka',
     tone: 'charcoal',
@@ -417,16 +432,13 @@ export const SEED_SPECS: SeedSpec[] = [
       { name: 'Deep Navy', hex: '#273240', tone: 'navy' },
     ],
   },
-
-  // === PANTS RAIL ("dyal srawl") — 8 ITEMS ===
   {
     slug: 'olive-fatigue-trouser',
     name: 'Wide Fatigue Twill Pant',
     category: 'Pants',
     priceCents: 21500,
     badge: 'Core',
-    description:
-      'Straight-wide military fatigue trouser in enzyme-washed olive cotton twill with utility patch pockets and rear buttoned flaps.',
+    description: 'Straight-wide military fatigue trouser in enzyme-washed olive cotton twill with utility patch pockets and rear buttoned flaps.',
     sizes: ['28', '30', '32', '34', '36'],
     sourceKey: 'fatigue',
     tone: 'natural',
@@ -442,8 +454,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Pants',
     priceCents: 23500,
     badge: 'Core',
-    description:
-      'Mid-rise straight-leg Japanese selvedge denim jeans with contrast tobacco stitching, copper rivets, and chain-stitched hem.',
+    description: 'Mid-rise straight-leg Japanese selvedge denim jeans with contrast tobacco stitching, copper rivets, and chain-stitched hem.',
     sizes: ['28', '30', '32', '34', '36'],
     sourceKey: 'denim',
     tone: 'natural',
@@ -459,8 +470,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Pants',
     priceCents: 25500,
     badge: 'Core',
-    description:
-      'High-rise wide-leg tailored trouser cut from 290 GSM cavalry wool twill with deep forward pleats and crisp permanent press.',
+    description: 'High-rise wide-leg tailored trouser cut from 290 GSM cavalry wool twill with deep forward pleats and crisp permanent press.',
     sizes: ['28', '30', '32', '34', '36'],
     sourceKey: 'pleated',
     tone: 'natural',
@@ -476,8 +486,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Pants',
     priceCents: 21000,
     badge: 'New',
-    description:
-      'Relaxed workwear trouser crafted from brushed cotton twill in warm khaki tobacco with reinforced front patch pockets.',
+    description: 'Relaxed workwear trouser crafted from brushed cotton twill in warm khaki tobacco with reinforced front patch pockets.',
     sizes: ['28', '30', '32', '34', '36'],
     sourceKey: 'fatigue',
     tone: 'tobacco',
@@ -493,8 +502,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Pants',
     priceCents: 24000,
     badge: 'New',
-    description:
-      'Rope-dyed black selvedge denim gently stone-washed to reveal subtle vertical slub character and matte hardware.',
+    description: 'Rope-dyed black selvedge denim gently stone-washed to reveal subtle vertical slub character and matte hardware.',
     sizes: ['28', '30', '32', '34', '36'],
     sourceKey: 'denim',
     tone: 'charcoal',
@@ -510,8 +518,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Pants',
     priceCents: 22000,
     badge: null,
-    description:
-      'Wide-cut cotton sateen utility pant dyed in deep navy ink with waist adjuster tabs and deep square front pockets.',
+    description: 'Wide-cut cotton sateen utility pant dyed in deep navy ink with waist adjuster tabs and deep square front pockets.',
     sizes: ['28', '30', '32', '34', '36'],
     sourceKey: 'fatigue',
     tone: 'navy',
@@ -527,8 +534,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Pants',
     priceCents: 21500,
     badge: 'Limited',
-    description:
-      'Heavyweight slate charcoal twill trouser combining military utility pocketing with an easy full-length straight silhouette.',
+    description: 'Heavyweight slate charcoal twill trouser combining military utility pocketing with an easy full-length straight silhouette.',
     sizes: ['28', '30', '32', '34', '36'],
     sourceKey: 'fatigue',
     tone: 'charcoal',
@@ -544,8 +550,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Pants',
     priceCents: 26500,
     badge: null,
-    description:
-      'Double-pleated tailored wool trouser in warm umber brown with cupro half-lining and extended tab closure.',
+    description: 'Double-pleated tailored wool trouser in warm umber brown with cupro half-lining and extended tab closure.',
     sizes: ['28', '30', '32', '34', '36'],
     sourceKey: 'pleated',
     tone: 'espresso',
@@ -555,16 +560,13 @@ export const SEED_SPECS: SeedSpec[] = [
       { name: 'Slate', hex: '#525254', tone: 'charcoal' },
     ],
   },
-
-  // === SNEAKERS RAIL ("ltht spadri" — NIKE, TN, JORDAN, ADIDAS) — 10 ITEMS ===
   {
     slug: 'nike-dunk-low-obsidian',
     name: 'Nike Dunk Low Retro',
     category: 'Sneakers',
     priceCents: 13500,
     badge: 'Core',
-    description:
-      'Iconic Nike Dunk Low cut from full-grain tumbled obsidian and slate leather with perforated toebox, padded tongue, and grippy cupsole.',
+    description: 'Iconic Nike Dunk Low cut from full-grain tumbled obsidian and slate leather with perforated toebox, padded tongue, and grippy cupsole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-nike',
     tone: 'natural',
@@ -580,8 +582,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 19500,
     badge: 'New',
-    description:
-      'Signature Nike TN silhouette featuring breathable mesh upper, glossy wave-molded TPU cage overlays, reflective heel tab, and visible Tuned Air pods.',
+    description: 'Signature Nike TN silhouette featuring breathable mesh upper, glossy wave-molded TPU cage overlays, reflective heel tab, and visible Tuned Air pods.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-tn',
     tone: 'natural',
@@ -597,8 +598,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 24500,
     badge: 'Limited',
-    description:
-      'Heritage Air Jordan 4 crafted in matte slate nubuck and leather with signature molded wing eyelets, breathable netting panels, and visible heel Air.',
+    description: 'Heritage Air Jordan 4 crafted in matte slate nubuck and leather with signature molded wing eyelets, breathable netting panels, and visible heel Air.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-jordan',
     tone: 'natural',
@@ -614,8 +614,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 12000,
     badge: 'Core',
-    description:
-      'Timeless Adidas Samba terrace trainer with soft charcoal suede & full-grain leather upper, cream serrated three stripes, and natural gum rubber outsole.',
+    description: 'Timeless Adidas Samba terrace trainer with soft charcoal suede & full-grain leather upper, cream serrated three stripes, and natural gum rubber outsole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-adidas',
     tone: 'natural',
@@ -631,8 +630,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 19800,
     badge: 'New',
-    description:
-      'Deep midnight navy edition of the Nike TN with gradient wave ribs, chrome mini-swoosh, and dual-chamber Tuned Air cushioning.',
+    description: 'Deep midnight navy edition of the Nike TN with gradient wave ribs, chrome mini-swoosh, and dual-chamber Tuned Air cushioning.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-tn',
     tone: 'navy',
@@ -648,8 +646,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 25000,
     badge: 'Limited',
-    description:
-      'Stealth charcoal obsidian take on the Air Jordan 4 featuring tonal matte TPU wings, heritage Jumpman flight tongue patch, and sculpted polyurethane sole.',
+    description: 'Stealth charcoal obsidian take on the Air Jordan 4 featuring tonal matte TPU wings, heritage Jumpman flight tongue patch, and sculpted polyurethane sole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-jordan',
     tone: 'charcoal',
@@ -665,8 +662,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 12500,
     badge: 'New',
-    description:
-      'Botanical olive suede edition of the Adidas Samba accented with off-white serrated leather stripes, gold side branding, and gum cupsole.',
+    description: 'Botanical olive suede edition of the Adidas Samba accented with off-white serrated leather stripes, gold side branding, and gum cupsole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-adidas',
     tone: 'olive',
@@ -682,8 +678,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 14000,
     badge: null,
-    description:
-      'College-inspired Nike Dunk Low finished in deep navy tumbled leather over crisp tonal panels and low-profile pivot-circle outsole.',
+    description: 'College-inspired Nike Dunk Low finished in deep navy tumbled leather over crisp tonal panels and low-profile pivot-circle outsole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-nike',
     tone: 'navy',
@@ -699,8 +694,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 21000,
     badge: 'Core',
-    description:
-      'Full-grain tumbled calfskin low-top court sneaker trimmed with beige split-suede overlays on a natural honey gum cupsole.',
+    description: 'Full-grain tumbled calfskin low-top court sneaker trimmed with beige split-suede overlays on a natural honey gum cupsole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-leather',
     tone: 'natural',
@@ -716,8 +710,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 23500,
     badge: 'Core',
-    description:
-      'Retro technical runner crafted from rough-out charcoal pigskin suede, breathable ivory open mesh, and dual-density EVA midsole.',
+    description: 'Retro technical runner crafted from rough-out charcoal pigskin suede, breathable ivory open mesh, and dual-density EVA midsole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-runner',
     tone: 'natural',
@@ -733,8 +726,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 24000,
     badge: 'New',
-    description:
-      'Deep indigo-dyed suede and off-white mesh runner with reinforced heel stabilizer and high-traction lugged outsole.',
+    description: 'Deep indigo-dyed suede and off-white mesh runner with reinforced heel stabilizer and high-traction lugged outsole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-runner',
     tone: 'navy',
@@ -750,8 +742,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 21500,
     badge: 'New',
-    description:
-      'Minimalist indoor terrace trainer in warm sandstone suede and calf leather lining with waxed flat cotton laces.',
+    description: 'Minimalist indoor terrace trainer in warm sandstone suede and calf leather lining with waxed flat cotton laces.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-leather',
     tone: 'tobacco',
@@ -767,8 +758,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 23500,
     badge: 'Limited',
-    description:
-      'Botanical sage suede runner paired with tonal woven laces, cushioned OrthoLite footbed, and sculpted vintage midsole.',
+    description: 'Botanical sage suede runner paired with tonal woven laces, cushioned OrthoLite footbed, and sculpted vintage midsole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-runner',
     tone: 'olive',
@@ -784,8 +774,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 22500,
     badge: null,
-    description:
-      'Rich espresso-toned leather court shoe with stitched cupsole construction and supple unbleached leather heel tab.',
+    description: 'Rich espresso-toned leather court shoe with stitched cupsole construction and supple unbleached leather heel tab.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-leather',
     tone: 'espresso',
@@ -801,8 +790,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 24500,
     badge: 'Limited',
-    description:
-      'Sun-baked terracotta suede runner accented with cream mesh panels and durable carbon-rubber waffle tread.',
+    description: 'Sun-baked terracotta suede runner accented with cream mesh panels and durable carbon-rubber waffle tread.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-runner',
     tone: 'rust',
@@ -818,8 +806,7 @@ export const SEED_SPECS: SeedSpec[] = [
     category: 'Sneakers',
     priceCents: 21500,
     badge: null,
-    description:
-      'Understated slate-grey grained leather sneaker balanced by a low-profile vintage gum outsole.',
+    description: 'Understated slate-grey grained leather sneaker balanced by a low-profile vintage gum outsole.',
     sizes: ['40', '41', '42', '43', '44', '45'],
     sourceKey: 'sneaker-leather',
     tone: 'charcoal',
@@ -833,6 +820,8 @@ export const SEED_SPECS: SeedSpec[] = [
 
 export const SEED_PRODUCTS: ProductRecord[] = SEED_SPECS.map((spec, idx) => {
   const isSneaker = spec.category === 'Sneakers';
+  const productImage = SEED_IMAGES[spec.sourceKey];
+
   return {
     id: `seed-${spec.slug}`,
     slug: spec.slug,
@@ -840,21 +829,15 @@ export const SEED_PRODUCTS: ProductRecord[] = SEED_SPECS.map((spec, idx) => {
     category: spec.category,
     priceCents: spec.priceCents,
     description: spec.description,
-    frontImage: `/images/garments/${spec.slug}-front.png`,
-    backImage: `/images/garments/${spec.slug}-back.png`,
+    frontImage: productImage,
+    backImage: productImage,
     imageWidth: 560,
     imageHeight: isSneaker ? 420 : 680,
-    colors: spec.colors.map((c, colorIdx) => ({
+    colors: spec.colors.map((c) => ({
       name: c.name,
       hex: c.hex,
-      image:
-        colorIdx === 0
-          ? `/images/garments/${spec.slug}-front.png`
-          : `/images/garments/${spec.slug}-c${colorIdx + 1}-front.png`,
-      backImage:
-        colorIdx === 0
-          ? `/images/garments/${spec.slug}-back.png`
-          : `/images/garments/${spec.slug}-c${colorIdx + 1}-back.png`,
+      image: productImage,
+      backImage: productImage,
     })),
     sizes: spec.sizes,
     badge: spec.badge,
