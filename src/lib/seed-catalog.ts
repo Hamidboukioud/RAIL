@@ -1,20 +1,20 @@
 
-import garmentChoreJacket from '../assets/images/garment_chore_jacket_1796246539795.jpg';
-import garmentMerinoKnit from '../assets/images/garment_merino_knit_1796246539644.jpg';
-import garmentPleatedTrouser from '../assets/images/garment_pleated_trouser_1796246539690.jpg';
-import garmentPoplinOvershirt from '../assets/images/garment_poplin_overshirt_1796246539947.jpg';
-import garmentShellParka from '../assets/images/garment_shell_parka_1796246538958.jpg';
-import garmentWoolOvercoat from '../assets/images/garment_wool_overcoat_1796246539509.jpg';
-import realBoxyHoodie from '../assets/images/real_boxy_hoodie_1796247898902.jpg';
-import realCottonTshirt from '../assets/images/real_cotton_tshirt_1796247898546.jpg';
-import realFatiguePants from '../assets/images/real_fatigue_pants_1796247897946.jpg';
-import realSelvedgeJeans from '../assets/images/real_selvedge_jeans_1796247900434.jpg';
-import realSneakerAdidas from '../assets/images/real_sneaker_adidas_1796250035856.jpg';
-import realSneakerJordan from '../assets/images/real_sneaker_jordan_1796250035286.jpg';
-import realSneakerLeather from '../assets/images/real_sneaker_leather_1796247899784.jpg';
-import realSneakerNike from '../assets/images/real_sneaker_nike_1796250034761.jpg';
-import realSneakerRunner from '../assets/images/real_sneaker_runner_1796247900631.jpg';
-import realSneakerTn from '../assets/images/real_sneaker_tn_1796250034170.jpg';
+import garmentChoreJacket from '../assets/images/garment_chore_jacket_1796246539795.png';
+import garmentMerinoKnit from '../assets/images/garment_merino_knit_1796246539644.png';
+import garmentPleatedTrouser from '../assets/images/garment_pleated_trouser_1796246539690.png';
+import garmentPoplinOvershirt from '../assets/images/garment_poplin_overshirt_1796246539947.png';
+import garmentShellParka from '../assets/images/garment_shell_parka_1796246538958.png';
+import garmentWoolOvercoat from '../assets/images/garment_wool_overcoat_1796246539509.png';
+import realBoxyHoodie from '../assets/images/real_boxy_hoodie_1796247898902.png';
+import realCottonTshirt from '../assets/images/real_cotton_tshirt_1796247898546.png';
+import realFatiguePants from '../assets/images/real_fatigue_pants_1796247897946.png';
+import realSelvedgeJeans from '../assets/images/real_selvedge_jeans_1796247900434.png';
+import realSneakerAdidas from '../assets/images/real_sneaker_adidas_1796250035856.png';
+import realSneakerJordan from '../assets/images/real_sneaker_jordan_1796250035286.png';
+import realSneakerLeather from '../assets/images/real_sneaker_leather_1796247899784.png';
+import realSneakerNike from '../assets/images/real_sneaker_nike_1796250034761.png';
+import realSneakerRunner from '../assets/images/real_sneaker_runner_1796247900631.png';
+import realSneakerTn from '../assets/images/real_sneaker_tn_1796250034170.png';
 
 export type GarmentCategory =
   | 'Hoodies'
