@@ -58,7 +58,7 @@
   box-shadow: 0 3px 8px rgba(51, 45, 37, 0.16);
 }
 
-/* Product cutout stage: soft studio halo + gentle lift on hover */
+/* Product cutout stage: studio halo + pronounced lift and 3D flip */
 .garment-stage {
   perspective: 1200px;
 }
@@ -74,7 +74,7 @@
 
 .garment-hover-target:hover .garment-flipper,
 .garment-hover-target:focus-visible .garment-flipper {
-  transform: translateY(-9px) scale(1.035);
+  transform: translateY(-24px) scale(1.06) rotateY(180deg);
 }
 
 .garment-face {
