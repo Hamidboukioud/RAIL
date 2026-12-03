@@ -58,13 +58,15 @@
   box-shadow: 0 3px 8px rgba(51, 45, 37, 0.16);
 }
 
-/* 3D Garment Card Lift + 180deg Flip (No Zoom) */
+/* Product cutout stage: soft studio halo + gentle lift on hover */
 .garment-stage {
   perspective: 1200px;
 }
 
 .garment-flipper {
   position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 62%, rgba(185, 158, 116, 0.2) 0%, rgba(250, 246, 238, 0.42) 38%, rgba(244, 239, 229, 0) 74%);
   transform-style: preserve-3d;
   transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
@@ -72,7 +74,7 @@
 
 .garment-hover-target:hover .garment-flipper,
 .garment-hover-target:focus-visible .garment-flipper {
-  transform: translateY(-16px) scale(1.08) rotateY(180deg);
+  transform: translateY(-9px) scale(1.035);
 }
 
 .garment-face {
